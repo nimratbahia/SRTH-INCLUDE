@@ -1,0 +1,9 @@
+device,model,params_M,ms_median,ms_p90
+cpu,BiLSTM,1.64,22.63,34.16
+cpu,ST-GCN,1.81,88.25,185.01
+cpu,Transformer,1.87,14.37,21.4
+cpu,SRTH-Net,1.91,11.68,30.05
+cuda,BiLSTM,1.64,4.5,9.24
+cuda,ST-GCN,1.81,6.27,12.63
+cuda,Transformer,1.87,3.08,5.39
+cuda,SRTH-Net,1.91,7.32,8.93
