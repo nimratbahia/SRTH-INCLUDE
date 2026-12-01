@@ -16,6 +16,9 @@ Code and protocol files for the paper:
 | `code/compile_results.py`, `code/statistics.py`, `code/figures_latency.py` | Compilation of results, validation-based model selection, Wilcoxon/Holm tests, bootstrap intervals, figures and timing |
 | `data/kp_cache.npz` | MediaPipe keypoints for all 4,284 videos (64 frames x 55 points x (x, y, presence)) so that training can be reproduced without reprocessing videos |
 | `results/` | Per-run result files (312 runs), summary tables and per-signer accuracy |
+| `code/figures/` | Scripts that draw every figure in the paper (see "Reproducing the figures") |
+| `code/colab_gradcam.py` | Grad-CAM run (Colab): retrains SRTH-Net on P-LOSO fold 2, seed 0, computes Grad-CAM and joint saliency, and extracts the INCLUDE frames used in the figures |
+| `results/gradcam/gradcam.json` | Output of the Grad-CAM run (illustration only; this retrained model reached 72.4% on the held-out signer) |
 | `figures/` | Figures used in the paper |
 
 ## Data
@@ -42,6 +45,18 @@ P.run(tasks)                            # one JSON per protocol / fold / model /
 ```
 
 Training used PyTorch on an NVIDIA T4 GPU (Google Colab). Hyperparameters are in `P.HP`.
+
+## Reproducing the figures
+
+```bash
+cd code/figures
+python make_figs.py      # dataset, leakage, protocols, processing, error figures
+python fig_results.py    # accuracy by protocol and per-signer accuracy
+python fig_arch.py; python fig_workflow.py
+python fig7_sr.py; python figS1_sr.py
+```
+
+Figures are written to `figures/out/`. The scripts read only files in this repository. Figures that show real video frames (`fig_real.py`, `fig_sr.py`) also need the frames extracted by `code/colab_gradcam.py`, copied into `results/gradcam/`; the frames come from INCLUDE (CC BY 4.0) and are not redistributed here. Set `SRTH_ROOT` to the repository folder if the scripts are run from elsewhere.
 
 ## Privacy
 
